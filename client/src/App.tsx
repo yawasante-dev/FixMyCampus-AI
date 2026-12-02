@@ -1,4 +1,5 @@
 import { Routes, Route, Link } from "react-router-dom";
+import StudentDashboard from "./pages/dashboard/StudentDashboard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import {
@@ -669,9 +670,11 @@ function App() {
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+
+      {/* Student Dashboard */}
+      <Route path="/dashboard" element={<StudentDashboard />} />
     </Routes>
   );
 }
-
 
 export default App;
