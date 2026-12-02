@@ -1,3 +1,6 @@
+import { Routes, Route, Link } from "react-router-dom";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 import {
   ArrowRight,
   MapPin,
@@ -17,7 +20,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-function App() {
+function LandingPage() {
   return (
     <div className="min-h-screen bg-surface text-brand-900">
       {/* ================= NAVBAR ================= */}
@@ -67,19 +70,19 @@ function App() {
 
           {/* Navbar Buttons */}
           <div className="flex items-center gap-3">
-            <a
-              href="#"
+            <Link
+              to="/login"
               className="hidden rounded-lg px-4 py-2 text-sm font-medium transition hover:text-brand-500 sm:block"
             >
               Log in
-            </a>
+            </Link>
 
-            <a
-              href="#get-started"
+            <Link
+              to="/register"
               className="rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-400"
             >
               Get Started
-            </a>
+            </Link>
           </div>
         </div>
       </nav>
@@ -654,7 +657,21 @@ function App() {
         </div>
       </footer>
     </div>
+    
+  );
+
+  
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+    </Routes>
   );
 }
+
 
 export default App;
