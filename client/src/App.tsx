@@ -7,6 +7,9 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { BrandLogo, Button, ThemeToggle } from "./components/ui";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AllReports from "./pages/admin/AllReports";
+import { AdminRoute } from "./components/AdminRoute";
 import {
   ArrowRight,
   MapPin,
@@ -534,16 +537,25 @@ function LandingPage() {
 function App() {
   return (
     <Routes>
+      {/* Public Routes */}
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      {/* Student Dashboard */}
+      {/* Student Routes */}
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<StudentDashboard />} />
         <Route path="/dashboard/reports" element={<MyReports />} />
         <Route path="/dashboard/report-issue" element={<ReportIssue />} />
         <Route path="/dashboard/profile" element={<Profile />} />
+      </Route>
+
+      {/* Admin Routes */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AdminRoute />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/reports" element={<AllReports />} />
+        </Route>
       </Route>
     </Routes>
   );
