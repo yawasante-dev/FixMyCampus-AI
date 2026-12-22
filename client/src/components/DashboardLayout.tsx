@@ -6,6 +6,7 @@ import {
   User,
   Bell,
   LogOut,
+  ClipboardList,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -17,11 +18,17 @@ interface DashboardLayoutProps {
   children: ReactNode;
 }
 
-const navItems = [
+const studentNavItems = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/dashboard/report-issue", label: "Report", icon: PlusCircle },
   { to: "/dashboard/reports", label: "My Reports", icon: FileText },
   { to: "/dashboard/profile", label: "Profile", icon: User },
+];
+
+const adminNavItems = [
+  { to: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/admin/reports", label: "All Reports", icon: ClipboardList },
+  { to: "/admin/profile", label: "Profile", icon: User },
 ];
 
 function getInitials(name?: string, email?: string) {
@@ -32,6 +39,7 @@ function getInitials(name?: string, email?: string) {
       .map((p) => p[0]?.toUpperCase() ?? "")
       .join("");
   }
+
   return (email?.[0] ?? "S").toUpperCase();
 }
 
@@ -39,6 +47,9 @@ export function DashboardLayout({ title, children }: DashboardLayoutProps) {
   const { user, profile, signOut } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+
+  const isAdmin = profile?.role === "admin";
+  const navItems = isAdmin ? adminNavItems : studentNavItems;
 
   const handleSignOut = async () => {
     await signOut();
@@ -49,26 +60,30 @@ export function DashboardLayout({ title, children }: DashboardLayoutProps) {
   const displayName =
     profile?.full_name ||
     (user?.user_metadata?.full_name as string | undefined) ||
-    "Student";
+    (isAdmin ? "Administrator" : "Student");
+
   const displayInstitution =
     profile?.institution ||
     (user?.user_metadata?.institution as string | undefined) ||
     "Your Campus";
+
   const initials = getInitials(displayName, user?.email);
 
   return (
     <div className="flex min-h-screen bg-cream text-ink">
-      {/* Desktop Sidebar */}
       <aside className="hidden w-60 shrink-0 flex-col border-r border-line bg-cream-card p-6 md:flex">
         <BrandLogo />
 
         <div className="mt-12">
-          <p className="mb-3 text-xs font-medium text-ink-subtle">Menu</p>
+          <p className="mb-3 text-xs font-medium text-ink-subtle">
+            {isAdmin ? "Administration" : "Menu"}
+          </p>
 
           <nav className="space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = location.pathname === item.to;
+
               return (
                 <Link
                   key={item.to}
@@ -88,24 +103,30 @@ export function DashboardLayout({ title, children }: DashboardLayoutProps) {
         </div>
 
         <div className="mt-auto rounded-ui border border-line bg-cream p-4">
-          <p className="text-sm font-medium text-ink">Campus upkeep</p>
+          <p className="text-sm font-medium text-ink">
+            {isAdmin ? "Campus administration" : "Campus upkeep"}
+          </p>
+
           <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-            Each submitted report is routed directly to campus maintenance.
+            {isAdmin
+              ? "Monitor and manage campus maintenance reports."
+              : "Each submitted report is routed directly to campus maintenance."}
           </p>
         </div>
       </aside>
 
-      {/* Main Content */}
       <main className="min-w-0 flex-1 pb-20 md:pb-0">
-        {/* Topbar */}
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-cream/95 px-6 py-4 backdrop-blur-sm lg:px-10">
           <div className="flex items-center gap-4">
             <div className="md:hidden">
               <BrandLogo />
             </div>
+
             <div className="hidden md:block">
               <h1 className="text-base font-medium text-ink">{title}</h1>
-              <p className="text-xs text-ink-muted">{displayInstitution}</p>
+              <p className="text-xs text-ink-muted">
+                {displayInstitution}
+              </p>
             </div>
           </div>
 
@@ -121,7 +142,7 @@ export function DashboardLayout({ title, children }: DashboardLayoutProps) {
             </button>
 
             <Link
-              to="/dashboard/profile"
+              to={isAdmin ? "/admin/profile" : "/dashboard/profile"}
               className="flex h-8 w-8 items-center justify-center rounded-ui bg-ink text-xs font-medium text-cream transition-opacity duration-150 hover:opacity-85"
               title={displayName}
             >
@@ -141,11 +162,11 @@ export function DashboardLayout({ title, children }: DashboardLayoutProps) {
           </div>
         </header>
 
-        {/* Page Body */}
-        <div className="mx-auto max-w-6xl p-6 lg:p-10">{children}</div>
+        <div className="mx-auto max-w-6xl p-6 lg:p-10">
+          {children}
+        </div>
       </main>
 
-      {/* Mobile Bottom Navbar */}
       <nav
         aria-label="Mobile navigation"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream-card md:hidden"
@@ -154,6 +175,7 @@ export function DashboardLayout({ title, children }: DashboardLayoutProps) {
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.to;
+
             return (
               <Link
                 key={item.to}
@@ -170,6 +192,7 @@ export function DashboardLayout({ title, children }: DashboardLayoutProps) {
                     className="absolute top-0 h-0.5 w-8 bg-accent"
                   />
                 )}
+
                 <Icon size={18} strokeWidth={1.5} />
                 <span>{item.label}</span>
               </Link>
