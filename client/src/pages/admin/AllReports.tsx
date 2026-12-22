@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Search,
   Filter,
@@ -332,9 +333,12 @@ export default function AllReports() {
                       className="border-b border-line last:border-0 hover:bg-cream/50"
                     >
                       <td className="px-5 py-4">
-                        <p className="text-sm font-medium text-ink">
+                        <Link
+                          to={`/admin/reports/${report.id}`}
+                          className="text-sm font-medium text-ink transition-colors hover:text-accent"
+                        >
                           {report.title}
-                        </p>
+                        </Link>
 
                         <div className="mt-1 flex items-center gap-1 text-xs text-ink-muted">
                           <MapPin size={12} />

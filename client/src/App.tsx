@@ -1,4 +1,6 @@
 import { Routes, Route, Link } from "react-router-dom";
+import ReportDetails from "./pages/admin/ReportDetails";
+import AdminProfile from "./pages/admin/AdminProfile";
 import StudentDashboard from "./pages/dashboard/StudentDashboard";
 import MyReports from "./pages/dashboard/MyReports";
 import ReportIssue from "./pages/dashboard/ReportIssue";
@@ -555,6 +557,8 @@ function App() {
         <Route element={<AdminRoute />}>
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/reports" element={<AllReports />} />
+          <Route path="/admin/reports/:id" element={<ReportDetails />} />
+          <Route path="/admin/profile" element={<AdminProfile />} />
         </Route>
       </Route>
     </Routes>
